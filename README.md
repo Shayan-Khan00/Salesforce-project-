@@ -1,0 +1,37 @@
+# Salesforce Projects — Shayan Khan
+
+Salesforce Developer portfolio with four end-to-end projects built with Apex, Lightning Web Components (LWC), Flows, Service Cloud and REST API integration.
+
+**Certification:** Salesforce Certified AI Associate
+**LinkedIn:** https://www.linkedin.com/in/shayan-khan-yousafzai
+
+## Projects
+
+### 1. [Sales Dashboard & Deal Board](sales-dashboard-deal-board/)
+A Lightning dashboard that shows pipeline totals, win rate and a drag-style deal board grouped by Opportunity stage. Built with an Apex controller using aggregate SOQL and an LWC front end with parent-to-child data flow.
+
+**Tech:** Apex, SOQL, LWC, Lightning Data Service
+
+### 2. [Lead Alert & Email Automation](lead-alert-email-automation/)
+Automatic alerts when a high-value Lead is created or its status changes. A trigger handler sends a formatted email to the owner and creates a follow-up Task, with bulk-safe logic and full test coverage.
+
+**Tech:** Apex Triggers, Email Services, Tasks, Test Classes
+
+### 3. [Service Cloud Case Management & Support Automation](service-cloud-case-management/)
+Case routing and escalation automation for a support team: priority-based assignment, SLA breach checks with a scheduled Apex job, and automatic escalation emails to team leads.
+
+**Tech:** Service Cloud, Apex, Scheduled Apex, Assignment Rules
+
+### 4. [Sales Cloud Lead Management with REST API Integration & Deployment](sales-cloud-lead-management-api/)
+A REST API that receives Leads from an external website form, validates and de-duplicates them, assigns an owner and returns a JSON response. Includes an outbound callout service and deployment notes.
+
+**Tech:** Apex REST, JSON, Callouts, Change Sets / SFDX deployment
+
+## Skills
+
+- **Development:** Apex, SOQL, SOSL, Triggers, Batch Apex, Scheduled Apex, Test Classes
+- **Front end:** Lightning Web Components, Aura basics, HTML, CSS, JavaScript
+- **Admin:** Flows, Validation Rules, Approval Processes, Profiles, Permission Sets, Reports & Dashboards
+- **Clouds:** Sales Cloud, Service Cloud
+- **Integration:** REST API, JSON, Named Credentials
+- **Tools:** VS Code, Salesforce CLI, Git, GitHub, Data Loader, Workbench

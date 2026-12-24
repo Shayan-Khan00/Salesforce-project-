@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Sales Dashboard &amp; Deal Board" icon-name="standard:opportunity">
+        <template if:true={hasData}>
+            <div class="slds-grid slds-gutters slds-p-around_medium">
+                <div class="slds-col">
+                    <p class="slds-text-title">Total Pipeline</p>
+                    <p class="slds-text-heading_large">
+                        <lightning-formatted-number value={dashboard.totalPipeline}
+                            format-style="currency" currency-code="PKR">
+                        </lightning-formatted-number>
+                    </p>
+                </div>
+                <div class="slds-col">
+                    <p class="slds-text-title">Closed Won</p>
+                    <p class="slds-text-heading_large">
+                        <lightning-formatted-number value={dashboard.closedWonAmount}
+                            format-style="currency" currency-code="PKR">
+                        </lightning-formatted-number>
+                    </p>
+                </div>
+                <div class="slds-col">
+                    <p class="slds-text-title">Win Rate</p>
+                    <p class="slds-text-heading_large">{dashboard.winRate}%</p>
+                </div>
+            </div>
+
+            <!-- Parent-to-child: each stage summary is passed to a column component -->
+            <div class="slds-grid slds-gutters slds-p-horizontal_medium">
+                <template for:each={dashboard.stages} for:item="stage">
+                    <div key={stage.stageName} class="slds-col">
+                        <c-deal-stage-column
+                            stage={stage}
+                            ondealclick={handleDealClick}>
+                        </c-deal-stage-column>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-p-around_medium slds-text-color_error">
+                Could not load dashboard data. Please refresh the page.
+            </p>
+        </template>
+    </lightning-card>
+</template>

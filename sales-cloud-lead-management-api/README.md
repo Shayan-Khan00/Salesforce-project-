@@ -1,0 +1,50 @@
+# Sales Cloud Lead Management with REST API Integration & Deployment
+
+## Problem
+Leads from the company website form were copied into Salesforce by hand, causing delays and duplicates.
+
+## Solution
+- `LeadRestService.cls` — Apex REST endpoint (`/services/apexrest/leads/*`) that:
+  - Accepts a JSON POST from the website form.
+  - Validates required fields (last name, company, email format).
+  - De-duplicates by email: if a Lead with the same email exists, it updates it instead of creating a duplicate.
+  - Returns a clear JSON response with the Lead Id or an error message.
+- `LeadIntegrationService.cls` — outbound callout example that sends qualified Lead data to an external system using a Named Credential.
+- `LeadRestServiceTest.cls` — tests for create, duplicate handling and validation errors.
+
+## Key concepts used
+- Apex REST (`@RestResource`, `@HttpPost`)
+- JSON serialization and deserialization
+- Duplicate management with SOQL
+- Named Credentials for secure callouts
+- Deployment with Salesforce CLI / change sets
+
+## Example request
+```http
+POST /services/apexrest/leads
+Content-Type: application/json
+Authorization: Bearer <access_token>
+
+{
+  "firstName": "Ali",
+  "lastName": "Raza",
+  "company": "Raza Traders",
+  "email": "ali@razatraders.example",
+  "phone": "+92 300 1234567",
+  "source": "Website"
+}
+```
+
+## Example response
+```json
+{
+  "success": true,
+  "leadId": "00Qxxxxxxxxxxxx",
+  "message": "Lead created successfully"
+}
+```
+
+## Deployment
+1. Deploy the Apex classes with Salesforce CLI: `sf project deploy start`
+2. Create a Connected App for the website to authenticate with OAuth.
+3. Run the test class and confirm coverage above 75% before production deployment.

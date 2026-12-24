@@ -1,0 +1,21 @@
+# Sales Dashboard & Deal Board
+
+## Problem
+Sales managers had to open several reports to see pipeline health. They wanted one screen with totals, win rate and deals grouped by stage.
+
+## Solution
+- `SalesDashboardController.cls` — Apex controller with aggregate SOQL queries for total pipeline, closed-won amount, win rate and deals grouped by stage.
+- `dealBoard` LWC — parent component that calls Apex, shows summary cards and passes stage data to child `dealStageColumn` components (parent-to-child communication with `@api` properties).
+- Child components raise a custom event when a deal is clicked, so the parent can navigate to the record (child-to-parent communication).
+
+## Key concepts used
+- Aggregate SOQL (`SUM`, `COUNT`, `GROUP BY`)
+- `@AuraEnabled(cacheable=true)` for LWC data calls
+- Wrapper classes to send structured data to LWC
+- Parent-to-child (`@api`) and child-to-parent (custom events) communication
+- Lightning navigation service
+
+## How to deploy
+1. Deploy the Apex class and LWC components with Salesforce CLI or a change set.
+2. Add the `dealBoard` component to a Lightning App Page.
+3. Assign the page to the Sales app.
