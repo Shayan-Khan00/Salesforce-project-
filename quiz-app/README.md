@@ -1,0 +1,42 @@
+# Quiz App — Salesforce
+
+A quiz application built on Salesforce with Lightning Web Components and Apex.
+Users answer multiple-choice questions one by one, see their progress, and get
+their final score at the end. Questions are stored in Salesforce records, so
+an admin can add or change questions without touching code.
+
+## What it does
+
+1. Loads questions from the **Quiz_Question__c** custom object through Apex.
+2. Shows one question at a time with four options in an **LWC**.
+3. Tracks selected answers, moves with Next/Previous, and shows a progress bar.
+4. On submit, calculates the **score** and shows correct/incorrect review.
+
+## Architecture
+
+```
+Quiz_Question__c records (admin-managed questions)
+        │
+        ▼
+QuizController (Apex, @AuraEnabled, cacheable)
+        │
+        ▼
+quizApp (LWC) ── question → options → next → submit → score + review
+```
+
+## Key concepts used
+
+- LWC reactive state, conditional rendering, progress indicator
+- Apex `@AuraEnabled(cacheable=true)` with wire service data loading
+- Custom object data model (question, options, correct answer)
+- Client-side scoring with answer review
+- Test class for the Apex controller
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `QuizController.cls` | Apex: returns quiz questions |
+| `QuizControllerTest.cls` | Tests |
+| `quizApp.js` | LWC logic: navigation, answers, scoring |
+| `quizApp.html` | LWC template |

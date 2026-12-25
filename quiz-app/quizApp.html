@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title="Quiz App" icon-name="utility:question">
+        <div class="slds-p-around_medium">
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+
+            <template if:false={showResult}>
+                <template if:true={currentQuestion}>
+                    <p class="slds-text-title_caps">
+                        Question {questionNumber} of {totalQuestions}
+                    </p>
+                    <lightning-progress-bar value={progress} size="medium">
+                    </lightning-progress-bar>
+
+                    <h2 class="slds-text-heading_small slds-m-vertical_medium">
+                        {currentQuestion.question}
+                    </h2>
+
+                    <template for:each={options} for:item="option">
+                        <div key={option.text} class="slds-m-vertical_x-small">
+                            <lightning-input
+                                type="radio"
+                                name="answer"
+                                label={option.text}
+                                value={option.text}
+                                checked={option.checked}
+                                onchange={handleSelect}>
+                            </lightning-input>
+                        </div>
+                    </template>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button label="Previous" onclick={handlePrevious}
+                            disabled={isFirst} class="slds-m-right_small">
+                        </lightning-button>
+                        <template if:false={isLast}>
+                            <lightning-button label="Next" variant="brand"
+                                onclick={handleNext}>
+                            </lightning-button>
+                        </template>
+                        <template if:true={isLast}>
+                            <lightning-button label="Submit" variant="success"
+                                onclick={handleSubmit}>
+                            </lightning-button>
+                        </template>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={showResult}>
+                <h2 class="slds-text-heading_medium">
+                    Your score: {score} / {totalQuestions}
+                </h2>
+                <lightning-button label="Try Again" variant="brand"
+                    class="slds-m-top_medium" onclick={handleRestart}>
+                </lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>
