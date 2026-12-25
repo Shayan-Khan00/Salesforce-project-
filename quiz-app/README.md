@@ -43,3 +43,10 @@ quizApp (LWC) ── question → options → next → submit → score + review
 | `quizQuestion.js` / `.html` | Child component: question + progress bar |
 | `quizOptions.js` / `.html` | Child component: answer options, sends selection up by event |
 | `quizResult.js` / `.html` | Child component: final score + answer review |
+
+## Deployment
+
+1. Create the `Quiz_Question__c` custom object with fields: `Question__c`, `Option_A__c`–`Option_D__c`, `Correct_Answer__c`.
+2. Add question records.
+3. Deploy with Salesforce CLI: `sf project deploy start`
+4. Run `QuizControllerTest`, then add `quizApp` to a Lightning page.

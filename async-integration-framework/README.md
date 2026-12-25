@@ -52,3 +52,11 @@ LeadSyncScheduler (Schedulable) ──► runs LeadSyncBatch nightly
 | `LeadSyncQueueable.cls` | Callout job with retry logic |
 | `LeadSyncScheduler.cls` | Nightly scheduler |
 | `LeadSyncTest.cls` | Tests with callout mocks |
+
+## Deployment
+
+1. Create the custom fields on Lead: `Sync_Status__c`, `Sync_Attempts__c`, `Sync_Error__c`.
+2. Create a Named Credential for the external system endpoint.
+3. Deploy with Salesforce CLI: `sf project deploy start`
+4. Run `LeadSyncTest` (callout mocks) and confirm coverage.
+5. Schedule nightly: `System.schedule('Nightly Lead Sync', '0 0 1 * * ?', new LeadSyncScheduler());`

@@ -49,3 +49,23 @@ Authorization: Bearer <access_token>
 1. Deploy the Apex classes with Salesforce CLI: `sf project deploy start`
 2. Create a Connected App for the website to authenticate with OAuth.
 3. Run the test class and confirm coverage above 75% before production deployment.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Website lead form] -->|JSON POST| B[LeadRestService<br/>Apex REST]
+    B --> C{Valid + not duplicate?}
+    C -->|Yes| D[Lead created / updated<br/>in Salesforce]
+    C -->|No| E[JSON error response]
+    D --> F[LeadIntegrationService<br/>callout via Named Credential]
+    F --> G[HubSpot CRM<br/>Account + Opportunity sync]
+```
+
+## Code structure
+
+| File | Purpose |
+| --- | --- |
+| `LeadRestService.cls` | Apex REST endpoint: validation, de-duplication |
+| `LeadIntegrationService.cls` | Outbound callout to HubSpot |
+| `LeadRestServiceTest.cls` | Tests: create, duplicate, validation |

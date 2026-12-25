@@ -48,3 +48,10 @@ chatGptAssistant (LWC)  ── question ──►  ChatGptController (Apex)
    `https://api.openai.com` with your API key in the Authorization header.
 2. Deploy the Apex class and LWC.
 3. Add the `chatGptAssistant` component to the Home page in Lightning App Builder.
+
+## Deployment
+
+1. Create a Named Credential named `OpenAI` for `https://api.openai.com` with the API key in the Authorization header.
+2. Deploy with Salesforce CLI: `sf project deploy start`
+3. Run `ChatGptControllerTest` (callout mock) before production.
+4. Add `chatGptAssistant` to the Home page in Lightning App Builder.

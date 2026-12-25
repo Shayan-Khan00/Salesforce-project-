@@ -19,3 +19,25 @@ Sales managers had to open several reports to see pipeline health. They wanted o
 1. Deploy the Apex class and LWC components with Salesforce CLI or a change set.
 2. Add the `dealBoard` component to a Lightning App Page.
 3. Assign the page to the Sales app.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Opportunity records] --> B[SalesDashboardController<br/>aggregate SOQL]
+    B --> C[dealBoard LWC<br/>parent component]
+    C --> D[Deal cards<br/>child components]
+```
+
+## Code structure
+
+| File | Purpose |
+| --- | --- |
+| `SalesDashboardController.cls` | Apex controller: pipeline totals, win rate, deals by stage |
+| `dealBoard.js` / `dealBoard.html` | LWC dashboard and deal board |
+
+## Deployment
+
+1. Deploy with Salesforce CLI: `sf project deploy start`
+2. Add the `dealBoard` component to a Lightning App/Home page in Lightning App Builder.
+3. Make sure users have access to Opportunity records and the Apex class.

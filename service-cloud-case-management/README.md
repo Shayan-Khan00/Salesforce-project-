@@ -20,3 +20,30 @@ Support Cases were assigned manually and high-priority Cases sometimes waited to
 2. Deploy the Apex classes.
 3. Schedule the escalation job from Setup → Apex Classes → Schedule Apex, or run:
    `System.schedule('Case Escalation Hourly', '0 0 * * * ?', new CaseEscalationJob());`
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Case created] --> B[Assignment rules<br/>by type and priority]
+    B --> C[Support queue]
+    C --> D{SLA breached?}
+    D -->|Yes| E[CaseEscalationJob<br/>scheduled Apex]
+    E --> F[Escalation email to team lead]
+    D -->|No| G[Case resolved in time]
+```
+
+## Code structure
+
+| File | Purpose |
+| --- | --- |
+| `CaseAssignmentService.cls` | Priority-based case assignment logic |
+| `CaseEscalationJob.cls` | Scheduled job: SLA breach checks and escalation |
+| `CaseAssignmentServiceTest.cls` | Test class |
+
+## Deployment
+
+1. Deploy with Salesforce CLI: `sf project deploy start`
+2. Configure assignment/escalation rules in Service Cloud setup.
+3. Schedule `CaseEscalationJob` from Anonymous Apex or Setup → Scheduled Jobs.
+4. Run the test class before production deployment.

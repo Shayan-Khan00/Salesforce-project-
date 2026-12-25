@@ -22,3 +22,27 @@ New Leads were sitting unnoticed. Owners wanted an instant alert for high-value 
 1. Deploy the trigger, handler and test class.
 2. Run the test class and confirm coverage above 75%.
 3. Create a test Lead with Rating = Hot to see the alert email and Task.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Lead created / status changed] --> B[LeadTrigger]
+    B --> C[LeadAlertHandler<br/>bulkified logic]
+    C --> D[Email to owner]
+    C --> E[Follow-up Task created]
+```
+
+## Code structure
+
+| File | Purpose |
+| --- | --- |
+| `LeadTrigger.trigger` | Thin trigger on Lead (one trigger per object) |
+| `LeadAlertHandler.cls` | Handler/service: alerts, emails, tasks |
+| `LeadAlertHandlerTest.cls` | Test class |
+
+## Deployment
+
+1. Deploy with Salesforce CLI: `sf project deploy start`
+2. Run `LeadAlertHandlerTest` and confirm coverage before production.
+3. Check email deliverability settings in the org.
