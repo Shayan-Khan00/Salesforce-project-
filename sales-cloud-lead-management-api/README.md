@@ -1,7 +1,7 @@
-# Sales Cloud Lead Management with REST API Integration & Deployment
+# Salesforce–HubSpot Integration with REST API & Deployment
 
 ## Problem
-Leads from the company website form were copied into Salesforce by hand, causing delays and duplicates.
+The company used HubSpot CRM for marketing and Salesforce Sales Cloud for sales. Account and Opportunity data had to be shared between the two systems, and leads from the website form were copied into Salesforce by hand, causing delays and duplicates.
 
 ## Solution
 - `LeadRestService.cls` — Apex REST endpoint (`/services/apexrest/leads/*`) that:
@@ -9,14 +9,15 @@ Leads from the company website form were copied into Salesforce by hand, causing
   - Validates required fields (last name, company, email format).
   - De-duplicates by email: if a Lead with the same email exists, it updates it instead of creating a duplicate.
   - Returns a clear JSON response with the Lead Id or an error message.
-- `LeadIntegrationService.cls` — outbound callout example that sends qualified Lead data to an external system using a Named Credential.
+- `LeadIntegrationService.cls` — outbound callout that sends qualified Lead, Account and Opportunity data to HubSpot CRM using a Named Credential, so both systems stay in sync.
 - `LeadRestServiceTest.cls` — tests for create, duplicate handling and validation errors.
 
 ## Key concepts used
 - Apex REST (`@RestResource`, `@HttpPost`)
 - JSON serialization and deserialization
 - Duplicate management with SOQL
-- Named Credentials for secure callouts
+- Named Credentials for secure callouts to HubSpot
+- Two-way data sharing: HubSpot (marketing) ↔ Salesforce (sales) for Accounts and Opportunities
 - Deployment with Salesforce CLI / change sets
 
 ## Example request

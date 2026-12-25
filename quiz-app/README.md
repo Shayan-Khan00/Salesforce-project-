@@ -26,6 +26,7 @@ quizApp (LWC) ── question → options → next → submit → score + review
 
 ## Key concepts used
 
+- LWC parent/child components: data down with `@api`, events up with `CustomEvent`
 - LWC reactive state, conditional rendering, progress indicator
 - Apex `@AuraEnabled(cacheable=true)` with wire service data loading
 - Custom object data model (question, options, correct answer)
@@ -38,5 +39,7 @@ quizApp (LWC) ── question → options → next → submit → score + review
 | --- | --- |
 | `QuizController.cls` | Apex: returns quiz questions |
 | `QuizControllerTest.cls` | Tests |
-| `quizApp.js` | LWC logic: navigation, answers, scoring |
-| `quizApp.html` | LWC template |
+| `quizApp.js` / `quizApp.html` | Parent LWC: navigation and state |
+| `quizQuestion.js` / `.html` | Child component: question + progress bar |
+| `quizOptions.js` / `.html` | Child component: answer options, sends selection up by event |
+| `quizResult.js` / `.html` | Child component: final score + answer review |

@@ -1,0 +1,19 @@
+<template>
+    <h2 class="slds-text-heading_medium">
+        Your score: {score} / {totalQuestions}
+    </h2>
+
+    <template for:each={review} for:item="item">
+        <div key={item.id} class="slds-box slds-m-top_small">
+            <p><strong>{item.question}</strong></p>
+            <p class={item.cssClass}>Your answer: {item.userAnswer}</p>
+            <template if:false={item.isCorrect}>
+                <p>Correct answer: {item.correctAnswer}</p>
+            </template>
+        </div>
+    </template>
+
+    <lightning-button label="Try Again" variant="brand"
+        class="slds-m-top_medium" onclick={handleRestart}>
+    </lightning-button>
+</template>

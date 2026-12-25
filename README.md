@@ -22,13 +22,13 @@ Case routing and escalation automation for a support team: priority-based assign
 
 **Tech:** Service Cloud, Apex, Scheduled Apex, Assignment Rules
 
-### 4. [Sales Cloud Lead Management with REST API Integration & Deployment](sales-cloud-lead-management-api/)
-A REST API that receives Leads from an external website form, validates and de-duplicates them, assigns an owner and returns a JSON response. Includes an outbound callout service and deployment notes.
+### 4. [Salesforce–HubSpot Integration with REST API & Deployment](sales-cloud-lead-management-api/)
+Salesforce connected with HubSpot CRM: Account and Opportunity data shared between the two systems, plus a REST API that receives Leads from the website form, validates and de-duplicates them, assigns an owner and returns a JSON response. Includes an outbound callout service to HubSpot and deployment notes.
 
 **Tech:** Apex REST, JSON, Callouts, Change Sets / SFDX deployment
 
-### 5. [Async Integration Framework](async-integration-framework/)
-Large-volume lead sync that runs safely in the background: Batch Apex processes records in chunks, a Queueable job makes the REST API callout with automatic retries and error logging, and a scheduler runs the pipeline nightly. Full test coverage with HTTP callout mocks.
+### 5. [Async Integration Framework — BulkSync Engine](async-integration-framework/)
+BulkSync Engine: large-volume lead sync that runs safely in the background: Batch Apex processes records in chunks, a Queueable job makes the REST API callout with automatic retries and error logging, and a scheduler runs the pipeline nightly. Full test coverage with HTTP callout mocks.
 
 **Tech:** Batch Apex, Queueable Apex, Schedulable Apex, REST API, Callout Mocks
 

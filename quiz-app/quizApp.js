@@ -42,25 +42,15 @@ export default class QuizApp extends LightningElement {
         return this.currentIndex === this.questions.length - 1;
     }
 
-    get options() {
-        if (!this.currentQuestion) return [];
-        const selected = this.selectedAnswers[this.currentQuestion.id];
-        return this.currentQuestion.options.map((text) => ({
-            text,
-            checked: text === selected
-        }));
-    }
-
-    get score() {
-        return this.questions.filter(
-            (q) => this.selectedAnswers[q.id] === q.correctAnswer
-        ).length;
+    get selectedAnswer() {
+        if (!this.currentQuestion) return undefined;
+        return this.selectedAnswers[this.currentQuestion.id];
     }
 
     handleSelect(event) {
         this.selectedAnswers = {
             ...this.selectedAnswers,
-            [this.currentQuestion.id]: event.target.value
+            [this.currentQuestion.id]: event.detail
         };
     }
 

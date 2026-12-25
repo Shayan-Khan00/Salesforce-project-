@@ -1,6 +1,6 @@
-# Async Integration Framework
+# Async Integration Framework — BulkSync Engine
 
-An advanced Salesforce project showing how large-volume lead data is processed
+**BulkSync Engine** is an advanced Salesforce application showing how large-volume lead data is processed
 safely in the background and synced with an external system — without hitting
 governor limits and without losing records when an API call fails.
 

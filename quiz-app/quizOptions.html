@@ -1,0 +1,14 @@
+<template>
+    <template for:each={optionList} for:item="option">
+        <div key={option.text} class="slds-m-vertical_x-small">
+            <lightning-input
+                type="radio"
+                name="answer"
+                label={option.text}
+                value={option.text}
+                checked={option.checked}
+                onchange={handleSelect}>
+            </lightning-input>
+        </div>
+    </template>
+</template>
