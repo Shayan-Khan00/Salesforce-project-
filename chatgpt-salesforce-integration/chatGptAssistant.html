@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Ask ChatGPT" icon-name="utility:chat">
+        <div class="slds-p-around_medium">
+            <lightning-textarea
+                label="Your question"
+                placeholder="Type your question here..."
+                value={question}
+                onchange={handleChange}>
+            </lightning-textarea>
+
+            <lightning-button
+                label="Ask"
+                variant="brand"
+                class="slds-m-top_small"
+                onclick={handleAsk}
+                disabled={isLoading}>
+            </lightning-button>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Waiting for answer" size="small">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={answer}>
+                <div class="slds-box slds-m-top_medium">
+                    <p>{answer}</p>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error slds-m-top_medium">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

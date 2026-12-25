@@ -1,6 +1,6 @@
 # Salesforce Projects — Shayan Khan
 
-Salesforce Developer portfolio with five end-to-end projects built with Apex, Lightning Web Components (LWC), Flows, Service Cloud and REST API integration.
+Salesforce Developer portfolio with six end-to-end projects built with Apex, Lightning Web Components (LWC), Flows, Service Cloud and REST API integration.
 
 **Certification:** Salesforce Certified AI Associate
 **LinkedIn:** https://www.linkedin.com/in/shayan-khan-yousafzai-b63409384
@@ -31,6 +31,11 @@ A REST API that receives Leads from an external website form, validates and de-d
 Large-volume lead sync that runs safely in the background: Batch Apex processes records in chunks, a Queueable job makes the REST API callout with automatic retries and error logging, and a scheduler runs the pipeline nightly. Full test coverage with HTTP callout mocks.
 
 **Tech:** Batch Apex, Queueable Apex, Schedulable Apex, REST API, Callout Mocks
+
+### 6. [ChatGPT + Salesforce Integration](chatgpt-salesforce-integration/)
+An AI assistant inside Salesforce: a Lightning Web Component on the home page where users type a question and get a ChatGPT answer without leaving Salesforce. Apex makes the REST callout to the OpenAI API through a Named Credential, with loading and error handling in the component and test coverage with callout mocks.
+
+**Tech:** LWC, Apex, REST API, Named Credentials, OpenAI ChatGPT API
 
 ## Skills
 
