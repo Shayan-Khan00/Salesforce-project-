@@ -35,6 +35,7 @@ flowchart LR
 | --- | --- |
 | `SalesDashboardController.cls` | Apex controller: pipeline totals, win rate, deals by stage |
 | `dealBoard.js` / `dealBoard.html` | LWC dashboard and deal board |
+| `SalesDashboardControllerTest.cls` | Test class |
 
 ## Deployment
 
