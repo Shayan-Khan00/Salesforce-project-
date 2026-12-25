@@ -3,7 +3,7 @@
 Salesforce Developer portfolio with four end-to-end projects built with Apex, Lightning Web Components (LWC), Flows, Service Cloud and REST API integration.
 
 **Certification:** Salesforce Certified AI Associate
-**LinkedIn:** https://www.linkedin.com/in/shayan-khan-yousafzai
+**LinkedIn:** https://www.linkedin.com/in/shayan-khan-yousafzai-b63409384
 
 ## Projects
 
