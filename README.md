@@ -1,6 +1,6 @@
 # Salesforce Projects — Shayan Khan
 
-Salesforce Developer portfolio with four end-to-end projects built with Apex, Lightning Web Components (LWC), Flows, Service Cloud and REST API integration.
+Salesforce Developer portfolio with five end-to-end projects built with Apex, Lightning Web Components (LWC), Flows, Service Cloud and REST API integration.
 
 **Certification:** Salesforce Certified AI Associate
 **LinkedIn:** https://www.linkedin.com/in/shayan-khan-yousafzai-b63409384
@@ -26,6 +26,11 @@ Case routing and escalation automation for a support team: priority-based assign
 A REST API that receives Leads from an external website form, validates and de-duplicates them, assigns an owner and returns a JSON response. Includes an outbound callout service and deployment notes.
 
 **Tech:** Apex REST, JSON, Callouts, Change Sets / SFDX deployment
+
+### 5. [Async Integration Framework](async-integration-framework/)
+Large-volume lead sync that runs safely in the background: Batch Apex processes records in chunks, a Queueable job makes the REST API callout with automatic retries and error logging, and a scheduler runs the pipeline nightly. Full test coverage with HTTP callout mocks.
+
+**Tech:** Batch Apex, Queueable Apex, Schedulable Apex, REST API, Callout Mocks
 
 ## Skills
 
